@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎲 Episode Randomizer - Configure</title>
+
+    <meta property="og:title" content="Episode Randomizer for Stremio">
+    <meta property="og:description"
+        content="Add a 'Random Episode' button to your Stremio library. Supports filtering specials and excluding watched episodes.">
+    <meta property="og:image" content="https://i.imgur.com/IHtmQk3.jpeg">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#8b5cf6">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a24;
+            --accent: #8b5cf6;
+            --accent-hover: #a78bfa;
+            --accent-glow: rgba(139, 92, 246, 0.3);
+            --text-primary: #f5f5f7;
+            --text-secondary: #9ca3af;
+            --border: rgba(255, 255, 255, 0.1);
+            --success: #22c55e;
+            --error: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background-image:
+                radial-gradient(ellipse at top, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at bottom, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .logo {
+            font-size: 48px;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        select {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 14px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        .input-with-button {
+            display: flex;
+            gap: 8px;
+        }
+
+        .input-with-button input {
+            flex: 1;
+        }
+
+        .btn-check {
+            padding: 12px 16px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+        }
+
+        .btn-check:hover {
+            border-color: var(--accent);
+            color: var(--text-primary);
+        }
+
+        .btn-check.valid {
+            border-color: var(--success);
+            color: var(--success);
+        }
+
+        .btn-check.invalid {
+            border-color: var(--error);
+            color: var(--error);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+
+        .checkbox-group span {
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 14px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--accent) 0%, #7c3aed 100%);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px var(--accent-glow);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .result {
+            margin-top: 24px;
+            display: none;
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        .result-box {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .result-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .result-url {
+            word-break: break-all;
+            font-family: 'Fira Code', monospace;
+            font-size: 12px;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-secondary {
+            flex: 1;
+            padding: 10px 16px;
+            font-size: 14px;
+            font-weight: 500;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            background: rgba(139, 92, 246, 0.1);
+        }
+
+        .btn-install {
+            background: linear-gradient(135deg, var(--success) 0%, #16a34a 100%);
+            border: none;
+        }
+
+        .btn-install:hover {
+            background: linear-gradient(135deg, #16a34a 0%, var(--success) 100%);
+        }
+
+        .info-text {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 8px;
+        }
+
+        .info-text a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .info-text a:hover {
+            text-decoration: underline;
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        .alert-warning {
+            background: rgba(234, 179, 8, 0.1);
+            border: 1px solid rgba(234, 179, 8, 0.3);
+            color: #fbbf24;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <div class="logo">🎲</div>
+                <h1>Episode Randomizer</h1>
+                <p class="subtitle">Randomly play any episode with one click</p>
+            </div>
+
+            <div class="alert alert-warning"
+                style="background: rgba(34, 197, 94, 0.1); border-color: rgba(34, 197, 94, 0.3); color: #22c55e;">
+                💡 <strong>Tip:</strong> You will see two buttons when playing:<br>
+                • <strong>TV (Android):</strong> For Android TV (skips browser)<br>
+                • <strong>PC (Desktop):</strong> For PC/Mac (uses redirect page)
+            </div>
+
+            <form id="configForm">
+                <div class="form-group">
+                    <label for="tmdbApiKey">TMDB API Key</label>
+                    <div class="input-with-button">
+                        <input type="password" id="tmdbApiKey" name="tmdbApiKey" placeholder="Enter your TMDB API key"
+                            required>
+                        <button type="button" id="checkBtn" class="btn-check">Check</button>
+                    </div>
+                    <p class="info-text">
+                        Get a free API key from <a href="https://www.themoviedb.org/settings/api"
+                            target="_blank">TMDB</a>
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <label for="shuffleMode">Shuffle Mode</label>
+                    <select id="shuffleMode" name="shuffleMode">
+                        <option value="exclude-current">Exclude Current Episode</option>
+                        <option value="all">All Episodes (may repeat)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-group">
+                        <input type="checkbox" id="excludeSpecials" name="excludeSpecials" checked>
+                        <span>Exclude Specials (Season 0)</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-primary" id="generateBtn">
+                    Generate Addon URL
+                </button>
+            </form>
+
+            <div class="result" id="result">
+                <div class="result-box">
+                    <div class="result-label">Addon Manifest URL</div>
+                    <div class="result-url" id="manifestUrl"></div>
+                    <div class="btn-group">
+                        <button class="btn-secondary" id="copyBtn">📋 Copy</button>
+                        <button class="btn-secondary btn-install" id="installBtn">🚀 Install</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('configForm');
+        const checkBtn = document.getElementById('checkBtn');
+        const apiKeyInput = document.getElementById('tmdbApiKey');
+        const resultDiv = document.getElementById('result');
+        const manifestUrlDiv = document.getElementById('manifestUrl');
+        const copyBtn = document.getElementById('copyBtn');
+        const installBtn = document.getElementById('installBtn');
+
+        let currentManifestUrl = '';
+
+        checkBtn.addEventListener('click', async () => {
+            const apiKey = apiKeyInput.value.trim();
+            if (!apiKey) {
+                checkBtn.textContent = '❌';
+                checkBtn.className = 'btn-check invalid';
+                return;
+            }
+
+            checkBtn.textContent = '...';
+            checkBtn.className = 'btn-check';
+
+            try {
+                const response = await fetch('/api/validate-tmdb', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ apiKey })
+                });
+                const data = await response.json();
+
+                if (data.valid) {
+                    checkBtn.textContent = '✓';
+                    checkBtn.className = 'btn-check valid';
+                } else {
+                    checkBtn.textContent = '✗';
+                    checkBtn.className = 'btn-check invalid';
+                }
+            } catch (error) {
+                checkBtn.textContent = '✗';
+                checkBtn.className = 'btn-check invalid';
+            }
+        });
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const config = {
+                tmdbApiKey: apiKeyInput.value.trim(),
+                shuffleMode: document.getElementById('shuffleMode').value,
+                excludeSpecials: document.getElementById('excludeSpecials').checked
+            };
+
+            try {
+                const response = await fetch('/api/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(config)
+                });
+                const data = await response.json();
+
+                currentManifestUrl = data.manifestUrl;
+                manifestUrlDiv.textContent = currentManifestUrl;
+                resultDiv.classList.add('show');
+            } catch (error) {
+                alert('Error generating URL: ' + error.message);
+            }
+        });
+
+        copyBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText(currentManifestUrl);
+            copyBtn.textContent = '✓ Copied!';
+            setTimeout(() => {
+                copyBtn.textContent = '📋 Copy';
+            }, 2000);
+        });
+
+        installBtn.addEventListener('click', () => {
+            window.location.href = currentManifestUrl.replace('http://', 'stremio://').replace('https://', 'stremio://');
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const pathParts = window.location.pathname.split('/');
+            if (pathParts.length >= 3 && pathParts[pathParts.length - 1] === 'configure') {
+                const configStr = pathParts[pathParts.length - 2];
+                try {
+                    const decoded = atob(configStr.replace(/-/g, '+').replace(/_/g, '/'));
+                    const config = JSON.parse(decoded);
+
+                    if (config.tmdbApiKey) apiKeyInput.value = config.tmdbApiKey;
+                    if (config.shuffleMode) document.getElementById('shuffleMode').value = config.shuffleMode;
+                    if (config.excludeSpecials !== undefined) document.getElementById('excludeSpecials').checked = config.excludeSpecials;
+
+                    if (config.tmdbApiKey) checkBtn.click();
+
+                } catch (e) {
+                    console.error('Failed to parse config from URL:', e);
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

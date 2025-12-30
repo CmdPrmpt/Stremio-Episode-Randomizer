@@ -1,0 +1,26 @@
+{
+  "name": "stremio-episode-randomizer",
+  "version": "1.0.0",
+  "description": "Stremio addon that randomly selects an episode from a TV series",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "keywords": [
+    "stremio",
+    "addon",
+    "episode",
+    "randomizer",
+    "shuffle"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "node-cache": "^5.1.2",
+    "node-fetch": "^2.7.0"
+  }
+}
